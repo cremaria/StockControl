@@ -32,6 +32,16 @@ db.serialize(() => {
     FOREIGN KEY (produto_id) REFERENCES produtos(id) ON DELETE CASCADE,
     FOREIGN KEY (fornecedor_id) REFERENCES fornecedores(id) ON DELETE CASCADE
   )`);
+  db.run(`CREATE TABLE IF NOT EXISTS movimentacoes (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    produto_id INTEGER NOT NULL,
+    tipo TEXT NOT NULL CHECK (tipo IN ('ENTRADA', 'SAIDA')),
+    quantidade INTEGER NOT NULL CHECK (quantidade > 0),
+    motivo TEXT,
+    usuario TEXT,
+    criado_em DATETIME DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (produto_id) REFERENCES produtos(id)
+  )`);
 });
 
 module.exports = db;
